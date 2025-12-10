@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Forecast{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/forecast.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="forecast-section">
+    <h2>Solar Energy Forecast</h2>
+    <form method="post" class="forecast-form">
+        {% csrf_token %}
+
+        <label for="power_type">Power Output Type:</label>
+        <select id="power_type" name="power_type" required>
+                <option value="" disabled {% if not request.POST.power_type %}selected{% endif %}>Select type</option>
+                <option value="AC" {% if request.POST.power_type == "AC" %}selected{% endif %}>AC</option>
+                <option value="DC" {% if request.POST.power_type == "DC" %}selected{% endif %}>DC</option>
+                </select>
+
+        <label for="time">Time:</label>
+        <input type="datetime-local" id="time" name="time" value="{{ request.POST.time }}" required>
+
+        <label for="irradiation">IRRADIATION:</label>
+        <input type="number" step="any" id="irradiation" name="irradiation" value="{{ request.POST.irradiation }}" required>
+
+        <label for="ambient_temp">AMBIENT TEMPERATURE:</label>
+        <input type="number" step="any" id="ambient_temp" name="ambient_temp" value="{{ request.POST.ambient_temp }}" required>
+
+        <label for="module_temp">MODULE TEMPERATURE:</label>
+        <input type="number" step="any" id="module_temp" name="module_temp" value="{{ request.POST.module_temp }}" required>
+
+        <label for="dc_power">PRESENT DC or AC POWER:</label>
+        <input type="number" step="any" id="dc_power" name="dc_power" value="{{ request.POST.dc_power }}" required>
+
+        <label for="interval">Select Time to Forecast for Next X minutes:</label>
+            <select id="interval" name="interval" required>
+                    <option value="" disabled {% if not request.POST.interval %}selected{% endif %}>Choose interval</option>
+                    <option value="15" {% if request.POST.interval == "15" %}selected{% endif %}>15</option>
+                    <option value="30" {% if request.POST.interval == "30" %}selected{% endif %}>30</option>
+                    <option value="45" {% if request.POST.interval == "45" %}selected{% endif %}>45</option>
+                    <option value="60" {% if request.POST.interval == "60" %}selected{% endif %}>60</option>
+                    <option value="75" {% if request.POST.interval == "75" %}selected{% endif %}>75</option>
+                    <option value="90" {% if request.POST.interval == "90" %}selected{% endif %}>90</option>
+            </select>
+
+
+        <button type="submit" class="btn">Forecast</button>
+    </form>
+
+    {% if forecast_values %}
+    <div class="chart-container">
+        <canvas id="forecastChart"></canvas>
+    </div>
+    {% endif %}
+</div>
+
+{% if forecast_values %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const forecast_values = {{ forecast_values|safe }};
+    const label_values = {{time_str_list|safe}};
+    const title_values = "{{title_value}}";
+    const ctx = document.getElementById('forecastChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: label_values,
+            datasets: [{
+                label: 'Forecasted Value',
+                data: forecast_values,
+                borderColor: 'blue',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            scales: {
+                x: {
+                    title: { display: true, text: 'Time' }
+                },
+                y: {
+                    title: { display: true, text: title_values }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

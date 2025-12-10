@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Home - Gold Price Prediction{% endblock %}
+{% block content %}
+<div class="home-wrapper">
+  {% if user.is_authenticated %}
+    <div class="dashboard-options">
+      <a href="{% url 'train_model' %}" class="option-card">
+        <span class="option-title">Test the Model</span>
+        <span class="option-desc">Test your machine learning model with trained data.</span>
+      </a>
+      <a href="{% url 'forecast' %}" class="option-card">
+        <span class="option-title">Forecast the Solar Energy</span>
+        <span class="option-desc">Use your trained model to Forecast the Solar Energy.</span>
+      </a>
+      <a href="{% url 'model_graphs' %}" class="option-card">
+        <span class="option-title">Model Graphs</span>
+        <span class="option-desc">See accuracy, trend, error rate and more.</span>
+      </a>
+    </div>
+  {% else %}
+  <h2>Welcome to Solar Energy Prediction Portal</h2>
+  {% endif %}
+</div>
+{% endblock %}

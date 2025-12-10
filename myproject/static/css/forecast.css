@@ -1,0 +1,125 @@
+.forecast-section {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #f7fafc;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(40, 60, 90, 0.07);
+    padding: 32px 24px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.forecast-section h2 {
+    font-size: 2em;
+    color: #10578d;
+    font-weight: bold;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Form styles */
+.forecast-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+    margin-bottom: 32px;
+}
+
+.forecast-form label {
+    color: #283c5a;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.forecast-form input[type="text"],
+.forecast-form input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.forecast-form input[type="text"]:focus,
+.forecast-form input[type="number"]:focus {
+    outline: none;
+    border-color: #10578d;
+    box-shadow: 0 0 6px rgba(16, 87, 141, 0.5);
+}
+
+.forecast-form button.btn {
+    grid-column: span 2;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background-color: #10578d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.forecast-form button.btn:hover {
+    background-color: #0b3a5a;
+}
+
+/* Chart container */
+.chart-container {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    border: 1px solid #dde4ee;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 6px rgba(21, 32, 87, 0.08);
+}
+
+#forecastChart {
+    width: 100% !important;
+    height: 360px !important;
+}
+
+.power-type-group {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    color: #283c5a;
+    font-weight: 600;
+}
+
+.power-type-group label {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.power-type-group input[type="radio"] {
+    margin-right: 8px;
+}
+
+
+@media (max-width: 720px) {
+    .forecast-section {
+        padding: 24px 16px 20px 16px;
+        max-width: 95vw;
+    }
+
+    .forecast-form {
+        grid-template-columns: 1fr;
+        gap: 16px 0;
+    }
+
+    .forecast-form button.btn {
+        grid-column: span 1;
+    }
+
+    .chart-container {
+        max-width: 95vw;
+        padding: 16px;
+    }
+}

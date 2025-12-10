@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Test Model Comparison{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/test_model.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="test-model-section">
+    <h2>Compare Model Predictions</h2>
+    <form method="post" class="input-form">
+        {% csrf_token %}
+        <label for="num_points">Enter number of points to plot (N):</label>
+        <input type="number" id="num_points" name="num_points" min="1" max="{{ max_points }}" value="{{ num_points|default:10 }}" required>
+        <button type="submit" class="btn">Plot</button>
+    </form>
+
+    {% if plot_data %}
+    <div class="chart-container">
+        <h3>LSTM DC Model Actual vs Predicted outputs</h3>
+        <canvas id="comparisonChart1"></canvas>
+    </div>
+
+    <div class="chart-container" style="margin-top: 40px;">
+        <h3>LSTM AC Model Actual vs Predicted outputs</h3>
+        <canvas id="comparisonChart2"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const N = {{ num_points }};
+        const y1 = {{ plot_data.y1|safe }};
+        const y1_pred = {{ plot_data.y1_pred|safe }};
+        const y2 = {{ plot_data.y2|safe }};
+        const y2_pred = {{ plot_data.y2_pred|safe }};
+        const labels = Array.from({length: N}, (_, i) => i + 1);
+
+        // Plot for Model 1
+        const ctx1 = document.getElementById('comparisonChart1').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Actual',
+                        data: y1,
+                        borderColor: '#2a9d8f',
+                        fill: false,
+                        tension: 0.2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Predicted',
+                        data: y1_pred,
+                        borderColor: '#264653',
+                        borderDash: [8, 4],
+                        fill: false,
+                        tension: 0.2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    x: { title: { display: true, text: 'Sample Index' } },
+                    y: { title: { display: true, text: 'Value' }, beginAtZero: true }
+                }
+            }
+        });
+
+        // Plot for Model 2
+        const ctx2 = document.getElementById('comparisonChart2').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Actual',
+                        data: y2,
+                        borderColor: '#e76f51',
+                        fill: false,
+                        tension: 0.2,
+                        pointRadius: 2
+                    },
+                    {
+                        label: 'Predicted',
+                        data: y2_pred,
+                        borderColor: '#f4a261',
+                        borderDash: [8, 4],
+                        fill: false,
+                        tension: 0.2,
+                        pointRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    x: { title: { display: true, text: 'Sample Index' } },
+                    y: { title: { display: true, text: 'Value' }, beginAtZero: true }
+                }
+            }
+        });
+    </script>
+    {% endif %}
+</div>
+{% endblock %}

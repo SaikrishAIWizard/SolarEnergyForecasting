@@ -1,0 +1,172 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Body Layout with background image */
+body {
+    background: url('../images/background.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #3366cc;  /* Blue */
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+nav h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+nav ul li {
+    align-self: center;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: #254f9d; /* Darker blue */
+}
+
+/* Main Content */
+main {
+    flex-grow: 1;
+    padding: 2rem;
+    max-width: 960px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Home Page Wrapper */
+.home-wrapper {
+    text-align: center;
+}
+
+.dashboard-options {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Authentication Forms */
+.auth-form, .auth-page-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-form h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    color: #254f9d; /* Dark Blue */
+}
+
+.auth-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-form input[type="text"], 
+.auth-form input[type="password"], 
+.auth-form input[type="email"] {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.auth-form input[type="text"]:focus,
+.auth-form input[type="password"]:focus,
+.auth-form input[type="email"]:focus {
+    border-color: #3366cc;
+    outline: none;
+}
+
+.btn {
+    background-color: #3366cc; /* Blue */
+    color: white;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #254f9d; /* Darker Blue */
+}
+
+/* Links inside forms */
+.auth-form p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.auth-form p a {
+    color: #3366cc;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-form p a:hover {
+    color: #1a265f; /* Darker Blue */
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .dashboard-options {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    main {
+        margin: 1rem;
+        padding: 1rem;
+    }
+}
